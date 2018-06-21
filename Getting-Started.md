@@ -1,134 +1,72 @@
-# Getting Started with the Wiki
+# Getting Started with the BuildSim Cloud
 
-A wiki is "a type of website that allows users to easily add, remove, or
-otherwise edit all content, very quickly and easily... The term wiki is
-a shortened form of 'wiki wiki' which is from the native language of
-Hawaii (Hawaiian), where it is commonly used as an adjective to denote
-something 'quick' or 'fast' (Hawaiian dictionary)"
-([Wikipedia](http://en.wikipedia.org/wiki/Wiki)).
+## Understand BuildSim Cloud model structure
 
-For example, a "cookbook wiki" would be a website where you could easily
-add your own recipes, edit existing recipes, and help organize the
-recipes using categories. You'd do all of this with simple markup called
-**wiki syntax** (we'll get to that shortly). Together you and the
-community would maintain this online recipe collection to help bring
-more deliciousness to everyone's meals.
+On BuildSim Cloud, the structure is arranged as:
+Project  --> Model --> Model history / parametric models
 
-The ExpressionEngine Wiki Module is a powerful wiki that integrates
-seamlessly with ExpressionEngine.
+In order to access a model, a user need a `project_api_key` and `model_api_key`. The `project_api_key` will point to the target project and the `model_api_key` links to the model.
 
-## Edit, Create, Organize
+Furthermore, accessing the model history or parametric models requires a `track_token` instead `model_api_key`.
 
-Editing existing articles (content), creating new articles, and
-organizing articles into categories are the three main tasks you'll do
-on any wiki website.
+### Project
+First of all, we need to create a project on BuildSim Cloud through BuildSimHub platform. There are two ways to retrieve the project api key:
+1. In Project page:
+![copy project_api_key](https://imgur.com/61cyNlE.png)
+2. In project landing page:
+![get project_api_key](https://imgur.com/hndWwBI.png)
+ 
+ ### Model
+ Once there is a `project_api_key`, user can either get the list of the models from the [Web interface](https://my.buildsim.io/) or through API:
+```python
+import BuildSimHubAPI as bsh_api
+import pandas as pd
+#example
+project_api_key = 'f98aadb3-254f-428d-82a6e4b9424c'
+bsh = bsh_api.BuildSimHubAPIClient()
 
+# extract the project list
+project_model_list = bsh.project_model_list(project_api_key)
+"""
+project_model_list = 
+[{'branch_name': '5zoneaircooled_uniformloading.epjson', 'branch_id': 146, 'branch_type': 'idf',  
+'branch_description': '5zoneaircooled_uniformloading.epjson parametric',  
+'api_key': '1471ba46-2af4-e62d64900e35','last_modified_time': '2018-06-20 14:52:24'},  
+{'branch_name': 'Python API', 'branch_id': 145, 'branch_type': 'idf',  
+'branch_description': 'Python API', 'api_key': '388a62f2-123f-5aa67dd8e154',  
+'last_modified_time': '2018-06-20 14:07:07'}]
+"""
+# use pandas to process the data
 
-### Edit an Article
+df = pd.DataFrame(project_model_list)
+print(df[['branch_name','api_key']])
+"""
+  branch_name             api_key
+0 5zoneaircooled.epjson   1471ba46-2af4-e62d64900e35  
+1 Python API              388a62f2-123f-5aa67dd8e154  
+"""
+```
+The `api_key` can be used to retrieve the model history or parametric list:
 
-To edit an article click on the **edit link**. (On the default
-ExpressionEngine Wiki the **edit link** is in the upper right.) This
-puts the article in "edit mode" which lets you edit the content right
-there on the web page. In Edit mode, simple text formatting such as
-*emphasis*, **strong emphasis**, strikeout, and insert are
-handled by BBCode, an easy-to-remember method of styling text. When you
-are done editing just click on **update** and your edits are instantly
-published.
+```python
+import BuildSimHubAPI as bsh_api
+import pandas as pd
+#example
+project_api_key = 'f98aadb3-254f-428d-82a6e4b9424c'
+model_api_key = '1471ba46-2af4-e62d64900e35'
+bsh = bsh_api.BuildSimHubAPIClient()
+model_list = bsh.model_list(project_api_key, model_api_key)
+"""
+[{'commit_msg': 'WWR: 0.4, LPD: 0.9, HeatingEff: 0.86', 'commit_date': '2018-06-20', 'commit_id': '1-146-429'},  
+{'commit_msg': 'WWR: 0.4, LPD: 0.9, HeatingEff: 0.8', 'commit_date': '2018-06-20', 'commit_id': '1-146-428'}]
+"""
+df = pd.DataFrame(data_list)  
+"""
+   commit_msg                            commit_id
+0  WWR: 0.4, LPD: 0.9, HeatingEff: 0.86  1-146-429  
+1  WWR: 0.4, LPD: 0.9, HeatingEff: 0.8   1-146-428
+"""
+```    
+With the `commit_id`, we can retrieve data from this specific model hisotry or parametric model.
 
-#### BBCode Basics
-
-> Note: BBCode is just the default text-formatting option. Your wiki
->	admin may have selected a different text-formatting style such as
->	**Textile** or **Markdown** or prefer the use of standard **xhtml**.
->	If BBCode doesn't work, please contact your wiki admin for 
->	text-formatting help.
-
-BBCode works by surrounding the text you want to style with a bracketed
-tag. For example, if you want to make some text have **strong emphasis**
-you'd do this:
-
-	This text is not bold. [strong]This text is has stronger emphasis[/strong]. You may also [b]make text bold[/b].
-
-Which would display like this after editing:
-
-> This text is not bold. **This text is has stronger emphasis**. You may also make text bold.
-
-Adding *emphasized* or *italic* text works the same way. For example,
-this:
-
-	[em]This text is emphasized[/em]. [i]This text is italicized[/i].
-
-Would display like this after editing::
-
-> <b>This text is emphasized</b>. <i>This text is italicized</i>.
-
-You can do a lot more with BBCode. Just see the [BBCode Reference](
-(/general/bbcode) section for details.
-
-### Create an Article
-
-Creating an article in a wiki is as simple as finding something that
-doesn't exist. A wiki assumes that whenever someone searches for an
-article and no results are found or clicks on a link to an article that
-doesn't exist, that someone will want to create that information for the
-community. Sound strange? Let's go back to the Cookbook wiki example to
-explain.
-
-A set of breakfast recipes is not complete without an inspired Peanut
-Butter Sandwich. You have such a recipe. To add this recipe, the first
-thing you would do is use the **Create or Find a Page** search tool in
-the sidebar to see if someone already added a recipe with the same
-title. You search for **Peanut Butter Sandwich**. The wiki checks all
-existing articles and comes up empty. The wiki then gives you the
-opportunity to create an article titled **Peanut Butter Sandwich** by
-clicking the **Edit** link. Once you click edit, the article is
-instantly created and you can share your gooey peanut butter masterpiece
-with the world.
-
-While editing your Peanut Butter Sandwich recipe you remember that
-nothing goes with such a delicacy better than a mug of your special hot
-chocolate. The easiest way to create an article for your hot chocolate
-recipe is to create a link for it using **wiki syntax**, a markup very
-similar to BBCode. But instead of using a single bracket, you'll use
-double brackets. To create a link for your hot chocolate recipe you'd do
-something like this:
-
-	A mug of [[hot chocolate]] goes great with this sandwich.
-
-When you click the **hot chocolate** link, the wiki discovers that the
-article doesn't exist and then gives you the opportunity to create it by
-clicking the edit link. If the hot chocolate article already existed
-then this method would automatically link to it.
-
-You can do a lot more with **Wiki Syntax**, please see the [Wiki
-Syntax](wiki_syntax) section for details.
-
-### Organizing Articles with Categories
-
-Assigning an article to a category is easily accomplished with **wiki
-syntax**. For example, to add your Peanut Butter Sandwich to the
-**sandwiches** category you would click on the **edit link** to enter
-the article's edit mode and add the following anywhere in the article:
-
-	[[Category:Sandwiches]]
-
-This would automatically assign the article to the **Sandwiches**
-category. If the category doesn't exist, the wiki will create it
-automatically. To add multiple categories just add an additional
-category like so:
-
-	[[Category:Sandwiches]] [[Category:Peanut Butter]]
-
-This would assign the article to the **Sandwiches** and **Peanut
-Butter** categories. And finally, you can add sub-categories. For
-example, let's say you want to create a "breakfast" sub-category for the
-main (also called "parent") **Sandwiches** category. The following would
-do that:
-
-	[[Category:Sandwiches::Breakfast]]
-
-Now the article is assigned to the **Sandwiches** parent category and
-the **Breakfast** sub-category.
-
-You can do a lot more with **Wiki Syntax**, please see the [Wiki
-Syntax](wiki_syntax) section for details.
+## Simulation
