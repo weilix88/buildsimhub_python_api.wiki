@@ -9,6 +9,8 @@
     - [Zone Load](#zoneload)
     - [Hourly Data](#hourlydata)
     - [HTML Table](#htmltable)
+    - [Other Functions](#otherfunctions)
+
 After a successful simulation, we then are facing to many different simulation results files: `.err`, `.eso`, `.html` and `.rdd`, etc.
 
 ![simulation results](https://imgur.com/u1wYzGS.png)
@@ -531,3 +533,57 @@ More information about the post-process module can refer to [BuildSim Plot](#Bui
 
 <a name="htmltable"></a>
 ### HTML Table
+Any HTML Tables can be extracted from the BuildSim Cloud through API function.
+
+#### html_table(report, table, report_for='EntireFacility')
+The function takes in three parameters
+
+ 1. **report**: The report name - e.g.: *Annual Building Utility Performance Summary*
+ 2. **table**: The table name -e.g.: *Site and Source Energy*
+ 3. **report_for**: This is an optional parameter. Most of the report is for the *Entire Facility*.
+
+```python
+table_data = results.html_table('Annual Building Utility Performance Summary', 'End Uses')
+print(table_data)
+"""Output
+{'data': {'array': [{'unit': 'GJ', 'col': 'Electricity', 
+'row': 'Heating', 'value': '144.46'}, 
+{'unit': 'GJ', 'col': 'Electricity', 
+'row': 'Cooling', 'value': '236.73'},...
+"""
+```
+The returned data is in `JSON` format. There is a post-process function available to convert this data into `pandas` dataframe:
+```python
+table_data = results.html_table('Annual Building Utility Performance Summary', 'End Uses')
+
+import pandas as pd
+data = pp.HTMLTable(table_data)  
+df = data.pandas_df()
+"""Output
+                         Electricity  Natural Gas   ...    District Heating   Water
+Cooling                  236.73         0.00   ...                 0.0    0.00
+Exterior Equipment        18.87         0.00   ...                 0.0    0.00
+Exterior Lighting        103.91         0.00   ...                 0.0    0.00
+Fans                      83.51         0.00   ...                 0.0    0.00
+Generators                 0.00         0.00   ...                 0.0    0.00
+"""
+```
+More information about the post-process module can refer to [BuildSim Plot](#BuildSimPlot) project.
+
+<a name="otherfunctions"></a>
+### Other Functions
+---
+
+#### - get_simulation_results(result_type="html", accept='file')
+This function allows user to extract result files including `.html`, `.err`, `.eso`,`.eio`, `.rdd`.
+```python
+html = results.get_simulation_results('html')
+print(html)
+```
+
+#### - download_model()
+This function helps user to download the `.idf`, `osm` files.
+```python
+idf = results.download_model()
+print(idf)
+```
