@@ -9,3 +9,4 @@
   * [run_model_simulation](Simulation#runmodelsimulation)
   * [parameter_batch_modification](Simulation#parameterbatchmodification)
   * [apply_measures](Simulation#applymeasures)
+* [Simulation results](Simulation_Result)
