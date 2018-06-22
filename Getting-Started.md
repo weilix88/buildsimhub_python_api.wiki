@@ -17,7 +17,7 @@ First of all, we need to create a project on BuildSim Cloud through BuildSimHub 
 ![get project_api_key](https://imgur.com/hndWwBI.png)
  
  ### Model
- Once there is a `project_api_key`, user can either get the list of the models from the [Web interface](https://my.buildsim.io/) or through API:
+Once there is a `project_api_key`, user can either get the list of the models from the [Web interface](https://my.buildsim.io/) or through API:
 ```python
 import BuildSimHubAPI as bsh_api
 import pandas as pd
@@ -46,8 +46,7 @@ print(df[['branch_name','api_key']])
 1 Python API              388a62f2-123f-5aa67dd8e154  
 """
 ```
-The `api_key` can be used to retrieve the model history or parametric list:
-
+This is the `hello world` version of BuildSim Cloud. With this data, you can start fully explore the BuildSim Cloud! One of the key data every user should pay attention to is the `api_key`. This is the key that points your application to the **second-level** structure, the **Model**:
 ```python
 import BuildSimHubAPI as bsh_api
 import pandas as pd
@@ -67,6 +66,5 @@ df = pd.DataFrame(data_list)
 1  WWR: 0.4, LPD: 0.9, HeatingEff: 0.8   1-146-428
 """
 ```    
-With the `commit_id`, we can retrieve data from this specific model hisotry or parametric model.
-
-## Simulation
+With the `commit_id`, we can retrieve data from this specific model hisotry or parametric model. 
+That's it! Now let's explore how to start a [simulation](simulation)
