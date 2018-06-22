@@ -10,3 +10,4 @@
   * [parameter_batch_modification](Simulation#parameterbatchmodification)
   * [apply_measures](Simulation#applymeasures)
 * [Simulation results](Simulation_Results)
+* [Parametric simulation](Parametric)
