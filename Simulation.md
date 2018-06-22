@@ -30,7 +30,7 @@ Above is the minimum code to run a cloud energy simulation. It requires a `.idf`
 <a name="cloudsimulation"></a>
 ## BuildSim Cloud simulation
 
-One of BuildSim Cloud mission is to make simulation as simple as possible without going through all the struggles. It intelligently handles many simulation parameters - including the [EnergyPlus](https://github.com/NREL/EnergyPlus) verison, simulation job types, run period, unit system and external files.
+One of BuildSim Cloud mission is to make the simulation as simple as possible without going through all the struggles. It intelligently handles many simulation parameters - including the EnergyPlus version, simulation job types, run period, unit system and external files.`
 ![simulation handler](https://imgur.com/fP06I6h.png)
 
 <a name="functions"></a>
@@ -49,7 +49,7 @@ new_sj = bsh.new_simulation_job(project_api_key)
 ### - run(file_dir, epw_dir, add_files=None, unit='ip', agent=1, track=False,  request_time=5)
 Run() function is the most straightforward method to request for cloud simulation.
 
-It should be noted that this function will uses the CPUs in the project, but the model uploaded to the BuildSim Cloud does not belong to the project. This is because each project has an associate weather file (`.epw`), but this function allows user to submit a different weather file than the project.
+It should be noted that this function will use the CPUs in the project, but the model uploaded to the BuildSim Cloud does not belong to the project. This is because each project has an associate weather file (`.epw`), but this function allows users to submit a different weather file than the project.
 
 However, you can always find the model in the **Simulation Dashboard** page.
 
@@ -71,7 +71,7 @@ Received server response
 Preprocessing... 0%
 Initializing Simulation... 17%
 January... 22%
-Feburary... 28%
+February... 28%
 March... 33%
 ...
 """
@@ -122,7 +122,7 @@ file_dir = "/Users/desktop/5ZoneAirCooled.epJSON"
 wea_dir = "/Users/desktop/in.epw"
 add_folder = "/Users/desktop/csvschedule"
 # group all the csv schedules under one folder.
-new_sj.run(file_dir, wea_dir, add_file=add_folder)
+new_sj.run(file_dir, wea_dir, add_files=add_folder)
 ```
 
 <a name="createrun"></a>
@@ -146,7 +146,7 @@ Received server response
 Preprocessing... 0%
 Initializing Simulation... 17%
 January... 22%
-Feburary... 28%
+February... 28%
 March... 33%
 ...
 """
@@ -181,7 +181,7 @@ This function is intended to be more comprehensive but currently it only works w
 file_dir = "/Users/desktop/5ZoneAirCooled.idf"  
 add_folder = "/Users/desktop/csvschedule"
 # group all the csv schedules under one folder.
-new_sj.create_run_model(file_dir, add_file=add_folder)
+new_sj.create_run_model(file_dir, add_files=add_folder)
 ```
 
 <a name="createmodel"></a>
@@ -284,7 +284,7 @@ results = new_sj.run_model_simulation(new_model_api, unit='ip', track=True)
 Apply energy measures on a seed model and simulate the new model.  
 It should be noted that once this method is called, the simulation job class will update its `track_token` and `model_api_key` to the new model.
 
-The measure list has to be a python `list` object and every element must inherit from the `BuildSimHubAPI.measures.ModelAction`.
+The measure list has to be a python `list` object, and every element must inherit from the `BuildSimHubAPI.measures.ModelAction`.
 
 #### Apply daylight sensor to the model
 ```python
