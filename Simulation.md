@@ -6,11 +6,11 @@
  - [Functions](#functions)
      - [pre-requisite](#prerequisite)
      - [run](#run)
-     - [create run model](#createrun)
+     - [create_run_model](#createrun)
      - [create_model](#createmodel)
-     - [run model simulation](#runmodelsimulation)
+     - [run_model_simulation](#runmodelsimulation)
      - [parameter_batch_modification](#parameterbatchmodification)
-     - [apply measures](#applymeasures)
+     - [apply_measures](#applymeasures)
 
 <a name="quickstart"></a>
 ## Quick Start
