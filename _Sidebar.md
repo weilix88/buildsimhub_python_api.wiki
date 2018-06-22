@@ -4,7 +4,7 @@
 * [Simulation](Simulation)
   * [pre-requisite](Simulation#prerequisite)
   * [run](Simulation#run)
-  * [create_run_model](Simulation#createrunmodel)
+  * [create_run_model](Simulation#createrun)
   * [create_model](Simulation#createmodel)
   * [run_model_simulation](Simulation#runmodelsimulation)
   * [parameter_batch_modification](Simulation#parameterbatchmodification)
