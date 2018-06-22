@@ -1,4 +1,4 @@
 
 * [Home](Home)
-* [Getting started](Getting_Started)
+* [Getting started](Getting Started)
 * [Simulation](Simulation)
