@@ -5,6 +5,7 @@
  - [Quick start](#quickstart)
  - [Energy Efficient Measures](#energyefficientmeasures)
  - [Start Parametric Run](#startparametricrun)
+ - [Monte Carlo](#montecarlo)
 
 <a name="quickstart"></a>
 ## Quick Start
@@ -431,4 +432,18 @@ new_pj = bsh.new_parametric_job(project_key, model_api_key)
 
 results = new_pj.submit_parametric_study( track=True)
 ```
-To learn more about how to retrieve the results from the parametric study, check out [Parametric Simulation](#Parametric_Simulation).
+
+<a name="montecarlo"></a>
+### Monte Carlo Method
+The monte carlo method is the broad class of computation algorithms that rely on repeated [random sampling](https://en.wikipedia.org/wiki/Random_sampling "Random sampling") to obtain numerical results. It is often used in optimization, parameter sensitivity analysis, as well as generating training data for AI algorithms. 
+The BuildSim Cloud implements [latin hypercube sampling](#https://en.wikipedia.org/wiki/Latin_hypercube_sampling) to generate random variables. This type of MC algorithms explores the distributions of multi-variable more effectively with less samples. For most the building design problems, research demonstrated that around 200-250 samples should be enough to provide a high-resolution dataset for design analysis.
+
+A full example of using Monte Carlo method is included in the [monte_carlo_test.py](#https://github.com/weilix88/buildsimhub_python_api/blob/master/test/monte_carlo_test.py). 
+
+To activate the algorithm, we can start from the regular parametric study:
+```python
+results = new_pj.submit_parametric_study(algorithm='montecarl', size=200, track=True)
+```
+and the rest will be exactly the same as the regular parametric study.
+
+To learn more about how to retrieve the results from the parametric study, check out [Parametric Simulation Results](#Parametric_Simulation).
