@@ -7,6 +7,7 @@
 - [Bldg Level Derived Results](#bldgderivedvalue)
 - [Building Load](#bldgload)
 - [Access Individual Parametric Model](#individualmodel)
+- [Post-process Data](#postprocessdata)
 
 <a name="resultsclass"></a>
 ## Results Class
@@ -688,3 +689,30 @@ print(str(results.net_site_eui()) + ' ' + results.last_parameter_unit)
 ```
 The full script example can be find in [Github test folder](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/extract_parametric_list_test.py)
 
+<a name="postprocessdata"></a>
+## Post-process Data
+The results data is retrieved in a `dict-list` data format. However, there are functions that we can use to make this format more user-friendly with the help of `pandas`. Follow the steps below to format the data.
+1. Retrieve the parametric data from the server
+```python
+value_data = results.net_site_eui()
+value_unit = results.last_parameter_unit
+```
+
+2. Set-up the post-process module
+```python
+import BuildSimHubAPI.postprocess as pp
+param_data = pp.ParametricPlot(value_data, value_unit)
+```
+
+3. Check the results!
+```python
+print(param_data.pandas.df())
+# Output
+"""    
+      HeatingEff    LPD   WWR  Value
+case1         0.88  0.858  0.42  17.83
+case2         0.89  1.158  0.58  20.63
+case3         0.85  0.626  0.40  16.78
+"""
+```
+The data formated can be further used for plotting and machine learning - check out [BuildSim Plot](buildsim_plot) and [BuildSim Learn](buildsim_learn) for more information
