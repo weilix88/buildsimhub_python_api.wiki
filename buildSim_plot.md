@@ -20,12 +20,14 @@ hourly_plot = BuildSimHubAPI.postprocess.HourlyPlot(hourly_data, 'Zone Mean Air 
 hourly_plot.heat_map_plot()
 ```
 ![heat_map](https://imgur.com/g2JBeCC.png)
+Play with a [heat map](https://codepen.io/weili-xu/pen/VxByOP).
 
 Another plot is line chart:
 ```python
 hourly_plot.line_chart_plot()
 ```
 ![line chart](https://imgur.com/wdrCtDq.png)
+Play with a [line plot](https://codepen.io/weili-xu/pen/YLOwLw).
 
 The line chart is also available for multiple variables - with the constraint that only two units (e.g., C and Watts)
 ```python
@@ -142,6 +144,8 @@ This looks a bit messy. But we can investigate one variable, ChillerCOP?
 param_plot.parallel_coordinate_plot('ChillerCOP')
 ```
 ![Chiller](https://imgur.com/vIAXE8B.png)
+Play with a [parallel coordinate chart](https://codepen.io/weili-xu/pen/rvrJBB)
+
 So it looks better now! We can investigate other variables by changing the `investigate` parameter in the `parallel_coordinate_plot` method.
 
 In addition, we can also do scatter plot.
