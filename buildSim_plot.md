@@ -4,6 +4,7 @@
 - [hourly_data_retrieve](#hourlydataplot)
 - [html_table_test](#htmltable)
 - [zone_load_test](#zoneload)
+- [monte_carlo_test](#montecarlo)
 
 <a name="introduction"></a>
 ## Introduction
@@ -111,3 +112,41 @@ one_zone_load.load_type_plot('cooling')
 ```
 ![load_type](https://imgur.com/sd5zJyB.png)
 
+<a name="montecarlo"></a>
+## monte_carlo_test
+[monte_carlo_test](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/monte_carlo_test.py) shows the example of the possible plot for parametric study.
+Assume we just conducted a 200 simulations using Monte Carlo approach.
+```python
+  
+import BuildSimHubAPI as bshapi  
+import BuildSimHubAPI.postprocess as pp  
+  
+project_api_key = "f98aadb3-254f-428d-a321-82a6e4b9424c"  
+model_api_key = 'aa09eabf-693f-4437-88cc-a522a25fba01'
+
+bsh = bshapi.BuildSimHubAPIClient()
+results = bsh.parametric_Results(project_api_key, model_api_key)
+
+# We will get the net site eui as value
+net_eui = results.net_site_eui()
+#  and now, we will post-process the net_eui
+param_plot = pp.ParametricPlot(net_eui)
+```
+Now, let's start the plot!
+```python
+param_plot.parallel_coordinate_plot()
+```
+![Parallel_Coordinate_Plot](https://imgur.com/It5VrIr.png)
+This looks a bit messy. But we can investigate one variable, ChillerCOP?
+```python
+param_plot.parallel_coordinate_plot('ChillerCOP')
+```
+![Chiller](https://imgur.com/vIAXE8B.png)
+So it looks better now! We can investigate other variables by changing the `investigate` parameter in the `parallel_coordinate_plot` method.
+
+In addition, we can also do scatter plot.
+```python
+param_plot.scatter_chart_plot()
+```
+
+![Scatter plot](https://imgur.com/MDrZ2np.png)
