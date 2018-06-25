@@ -715,4 +715,4 @@ case2         0.89  1.158  0.58  20.63
 case3         0.85  0.626  0.40  16.78
 """
 ```
-The data formated can be further used for plotting and machine learning - check out [BuildSim Plot](buildsim_plot) and [BuildSim Learn](buildsim_learn) for more information
+The data formated can be further used for plotting and machine learning - check out [BuildSim Plot](buildSim_plot) and [BuildSim Learn](buildsim_learn) for more information
