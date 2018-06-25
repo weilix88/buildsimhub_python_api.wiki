@@ -568,7 +568,7 @@ Fans                      83.51         0.00   ...                 0.0    0.00
 Generators                 0.00         0.00   ...                 0.0    0.00
 """
 ```
-More information about the post-process module can refer to [BuildSim Plot](#BuildSimPlot) project.
+More information about the post-process module can refer to [BuildSim Plot](#buildSim_plot) project.
 
 <a name="otherfunctions"></a>
 ### Other Functions
