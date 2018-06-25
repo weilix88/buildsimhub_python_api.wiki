@@ -8,12 +8,12 @@
 
 <a name="introduction"></a>
 ## Introduction
-BuildSim Plot is a project that encourages creative thinkings in use of python plot packages for better communications and collaborations. The project will soon be released to the public. Many initial scripts are included in the [test folder](https://github.com/weilix88/buildsimhub_python_api/tree/master/test).
+BuildSim Plot is a project that encourages creative thinkings in use of python plot packages for better communications and collaborations. The project will soon be released to the public. Many initial scripts are included in the [test folder](https://github.com/weilix88/buildsimhub_python_api/tree/master/buildsimplot).
 This page shows a few selected workflow and the plots.
 
 <a name="hourlydataplot"></a>
 ## hourly_data_retrieve
-The [hourly_data_retrieve](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/hourly_data_retrieve.py) presents how to retrieve the hourly data.
+The [hourly_data_retrieve](https://github.com/weilix88/buildsimhub_python_api/blob/master/buildsimplot/hourly_data_plot.py) presents how to retrieve the hourly data.
 The post-processing method `BuildSimHubAPI.postprocess.HourlyPlot()` reform the hourly data into pandas database. Two plots available:
 ```python
 hourly_plot = BuildSimHubAPI.postprocess.HourlyPlot(hourly_data, 'Zone Mean Air Dewpoint Temperature:SPACE3-1')
@@ -41,7 +41,7 @@ hourly_plot.line_chart_plot()
 
 <a name="htmltable"></a>
 ## html_table_test
-The [html_table_test](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/html_table_test.py) is one example that demonstrates how to extract a specific table from the HTML output and how to plot the table.
+The [html_table_test](https://github.com/weilix88/buildsimhub_python_api/blob/master/buildsimplot/html_table_plot.py) is one example that demonstrates how to extract a specific table from the HTML output and how to plot the table.
 In this example, we will extract the `End Uses` table under the `Annual Building Utility Performance Summary` report and plot the energy end uses.
 
 Firstly, we need to get the model's result object.
@@ -86,7 +86,7 @@ data.table_pie_chart_plot(orientation='row', skip_rows=['Total End Uses'], title
 
 <a name="zoneload"></a>
 ## zone_load_test
-[Zone loads](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/zone_load_test.py) are critical information for the design team. Having visuals help the team communicate better and collaborate more effectively.
+[Zone loads](https://github.com/weilix88/buildsimhub_python_api/blob/master/buildsimplot/zone_load_plot.py) are critical information for the design team. Having visuals help the team communicate better and collaborate more effectively.
 Assume we have the results object returned.
 ```python
 import BuildSimHubAPI.postprocess as pp
@@ -114,7 +114,7 @@ one_zone_load.load_type_plot('cooling')
 
 <a name="montecarlo"></a>
 ## monte_carlo_test
-[monte_carlo_test](https://github.com/weilix88/buildsimhub_python_api/blob/master/test/monte_carlo_test.py) shows the example of the possible plot for parametric study.
+[monte_carlo_test](https://github.com/weilix88/buildsimhub_python_api/blob/master/buildsimplot/monte_carlo_plot.py) shows the example of the possible plot for parametric study.
 Assume we just conducted a 200 simulations using Monte Carlo approach.
 ```python
   
