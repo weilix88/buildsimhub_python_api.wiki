@@ -1,5 +1,4 @@
 
-
 # Parametric Simulation
 
  - [Quick start](#quickstart)
@@ -219,7 +218,7 @@ overhang.set_datalist(data)
 ```
 18. ShadeOverhangEast()
 ```python
-# This measure add overhang to every east facing window
+# This measure add an overhang to every east facing window
 # The data is the depth of overhang
 # If set to 0, it means there is no overhang
 import BuildSimHubAPI as bsh_api
@@ -244,7 +243,7 @@ overhang_n.set_datalist(data)
 
 20. ShadeOverhangSouth()
 ```python
-# This measure add overhang to every south facing window
+# This measure add an overhang to every south facing windows
 # The data is the depth of overhang
 # If set to 0, it means there is no overhang
 import BuildSimHubAPI as bsh_api
@@ -436,7 +435,7 @@ results = new_pj.submit_parametric_study( track=True)
 <a name="montecarlo"></a>
 ### Monte Carlo Method
 The monte carlo method is the broad class of computation algorithms that rely on repeated [random sampling](https://en.wikipedia.org/wiki/Random_sampling "Random sampling") to obtain numerical results. It is often used in optimization, parameter sensitivity analysis, as well as generating training data for AI algorithms. 
-The BuildSim Cloud implements [latin hypercube sampling](#https://en.wikipedia.org/wiki/Latin_hypercube_sampling) to generate random variables. This type of MC algorithms explores the distributions of multi-variable more effectively with less samples. For most the building design problems, research demonstrated that around 200-250 samples should be enough to provide a high-resolution dataset for design analysis.
+The BuildSim Cloud implements [latin hypercube sampling](#https://en.wikipedia.org/wiki/Latin_hypercube_sampling) to generate random variables. This type of MC algorithms explores the distributions of multi-variable more effectively with less samples. For most of the building design problems, research demonstrated that around 200-250 samples should be enough to provide a high-resolution dataset for design analysis.
 
 A full example of using Monte Carlo method is included in the [monte_carlo_test.py](#https://github.com/weilix88/buildsimhub_python_api/blob/master/test/monte_carlo_test.py). 
 
