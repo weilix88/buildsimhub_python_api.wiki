@@ -442,7 +442,7 @@ A full example of using Monte Carlo method is included in the [monte_carlo_test.
 
 To activate the algorithm, we can start from the regular parametric study:
 ```python
-results = new_pj.submit_parametric_study(algorithm='montecarl', size=200, track=True)
+results = new_pj.submit_parametric_study(algorithm='montecarlo', size=200, track=True)
 ```
 and the rest will be exactly the same as the regular parametric study.
 
