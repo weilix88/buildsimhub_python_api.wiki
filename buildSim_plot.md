@@ -1,7 +1,7 @@
 
 # BuildSim Plot
 - [Introduction](#resultsclass)
-- [hourly_datae_plot](#hourlydataplot)
+- [hourly_data_plot](#hourlydataplot)
 - [html_table_plot](#htmltable)
 - [zone_load_plot](#zoneload)
 - [monte_carlo_plot](#montecarlo)
