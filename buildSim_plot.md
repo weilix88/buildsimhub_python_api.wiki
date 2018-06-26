@@ -8,7 +8,7 @@
 
 <a name="introduction"></a>
 ## Introduction
-BuildSim Plot is a project that encourages creative thinkings in use of python plot packages for better communications and collaborations. The project will soon be released to the public. Many scripts are included in the [test folder](https://github.com/weilix88/buildsimhub_python_api/tree/master/buildsimplot).
+BuildSim Plot is a project that encourages creative thinkings in use of python plot packages for better communications and collaborations. The project will soon be released to the public. Many scripts are included in the [BuildSimPlot folder](https://github.com/weilix88/buildsimhub_python_api/tree/master/buildsimplot).
 This page shows a few selected workflow and the plots.
 
 <a name="hourlydataplot"></a>
