@@ -94,7 +94,7 @@ window_shgc.set_datalist(data)
 ```
 7. WindowWallRatio()
 ```python
-# This measure proportionally change the WWR at four orientations to match the target overall WWR.
+# This measure proportionally changes the WWR at four orientations to match the overall target WWR.
 # If shrink (target WWR is smaller than actual model WWR) - reduce the size of the windows
 # If expand (target WWR is larger than actual model WWR) - delete all the windows and redraw windows on each surface
 import BuildSimHubAPI as bsh_api
@@ -316,7 +316,7 @@ occ_sensor = bsh_api.measures.OccupancySensor()
 
 27. DaylightingSensor()
 ```python
-# Daylighting sensor has only 1 (yes) and 0 (no) two options. If apply, the location of the sensor will be placed in the middle of the floor, which has the longest exterior perimeter line.
+# Daylighting sensor has only 1 (yes) and 0 (no) two options. If applied, the location of the sensor will be placed in the middle of the floor, which has the longest exterior perimeter line.
 import BuildSimHubAPI as bsh_api
 occ_sensor = bsh_api.measures.DaylightingSensor()
 ```
@@ -434,14 +434,26 @@ results = new_pj.submit_parametric_study( track=True)
 
 <a name="montecarlo"></a>
 ### Monte Carlo Method
-The monte carlo method is the broad class of computation algorithms that rely on repeated [random sampling](https://en.wikipedia.org/wiki/Random_sampling "Random sampling") to obtain numerical results. It is often used in optimization, parameter sensitivity analysis, as well as generating training data for AI algorithms. 
-The BuildSim Cloud implements [latin hypercube sampling](#https://en.wikipedia.org/wiki/Latin_hypercube_sampling) to generate random variables. This type of MC algorithms explores the distributions of multi-variable more effectively with less samples. For most of the building design problems, research demonstrated that around 200-250 samples should be enough to provide a high-resolution dataset for design analysis.
+The Monte Carlo method is the broad class of computational algorithms that rely on repeated [random sampling](https://en.wikipedia.org/wiki/Random_sampling "Random sampling") to obtain numerical results. It is often used in optimization, parameter sensitivity analysis, as well as generating training data for AI algorithms. 
+The BuildSim Cloud implements [latin hypercube sampling](#https://en.wikipedia.org/wiki/Latin_hypercube_sampling) to generate random variables. This type of MC algorithms explores the distributions of multi-variable more effectively with fewer samples. For most of the building design problems, research demonstrated that around 200-250 samples should be enough to provide a high-resolution dataset for design analysis.
 
 A full example of using Monte Carlo method is included in the [monte_carlo_test.py](#https://github.com/weilix88/buildsimhub_python_api/blob/master/test/monte_carlo_test.py). 
 
+#### Define energy efficient measure
+It is different to define an energy efficiency measure for Monte Carlo than the regular parametric. 
+```python
+wwrn = bsh_api.measures.WindowWallRatioNorth()
+# set max and min
+wwrn.set_min(0.3)
+wwrn.set_max(0.6)
+measure_list.append(wwrn)
+```
+We need to define the maximum and minimum values for each energy efficiency measure so that the sampling algorithm can sample values from this range.
+
+#### Activate the algorithm
 To activate the algorithm, we can start from the regular parametric study:
 ```python
-results = new_pj.submit_parametric_study(algorithm='montecarlo', size=200, track=True)
+results = new_pj.submit_parametric_study(algorithm='montecarl', size=200, track=True)
 ```
 and the rest will be exactly the same as the regular parametric study.
 
