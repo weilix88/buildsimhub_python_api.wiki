@@ -3,11 +3,16 @@
 ## Understand BuildSim Cloud model structure
 
 On BuildSim Cloud, the structure is arranged as:
-Project  --> Model --> Model history / parametric models
+![structure](https://imgur.com/0ttKPO9.png)
 
-In order to access a model, a user need a `project_api_key` and `model_api_key`. The `project_api_key` will point to the target project and the `model_api_key` links to the model.
-
-Furthermore, accessing the model history or parametric models requires a `track_token` instead `model_api_key`.
+Understand the three levels: Project - Model - Model history / parametric model, is critical to understand the use of this library. Each level can be connected with its unique key:
+ 
+1. Project API key: This key links to the project, and it is also the `required` parameter to activate the `BuildSimHubAPI` object. 
+Example: ```python project_api_key = 'f98aadb3-254f-428d-a321-82a6e4b9424c'```
+2. Model API key: This key is essential to access a model or a parametric study. 
+Example: ```python model_api_key = '60952acf-bde2-44fa-9883-a0a78bf9eb56'```
+3. Track token: This key is used to reference a past history of the model or one parametric model.
+Example: '''python track_token = '111-111-111'```
 
 ### Project
 First of all, we need to create a project on BuildSim Cloud through BuildSimHub platform. There are two ways to retrieve the project api key:
