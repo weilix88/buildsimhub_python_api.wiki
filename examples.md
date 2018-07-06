@@ -2,7 +2,7 @@
 - [How to modify a model](#modelmodify)
 - [How to modify a model with conditions](#modelmodifycondition)
 - [How to retrieve a model's results?](#modelresults)
-- [How to retrieve a parametric study results?](#parametricstudy)
+- [How to retrieve parametric study results?](#parametricstudy)
 - [How to download all the models generated in a parametric study?](#downloadmodels)
 
 <a name="modelmodify"></a>
@@ -85,7 +85,7 @@ if model.bldg_lpd() >= 10.7:
 
 <a name="modelresults"></a>
 ## How to retrieve a model's results?
-Once you have completed a simulation, you will receive a model API key or a model track token. The model API key looks like [UIUD](https://en.wikipedia.org/wiki/Universally_unique_identifier) and the track token is something looks like `1-11-1111`. The differences between these two keys are explained in the [Getting started](Getting_Started).  Despite the differences, both keys work for retrieving a model's results.
+Once you have completed a simulation, you will receive a model API key or a model `track token`. The model API key looks like [UIUD](https://en.wikipedia.org/wiki/Universally_unique_identifier) and the `track token` is something looks like `1-11-1111`. The differences between these two keys are explained in the [Getting started](Getting_Started).  Despite the differences, both keys work for retrieving a model's results.
 ```python
 import BuildSimHubAPI as bsh_api
 project_api_key = 'f9dsadb3-253f-438c-a321-82aew4b9424e'
@@ -115,7 +115,7 @@ print(str(results.net_site_eui()) + ' ' + results.last_parameter_unit)
 ```
 
 ### Use Pandas to retrieve simulation results 
-Parametric study usually involves hundreds of simulations. By using the parametric result object, we can extract a same result value from these simulations. 
+The parametric study usually involves hundreds of simulations. By using the parametric result object, we can extract the same result value from these simulations. 
 However, parametric is a part of approach for exploring the best design. So we still have to decide which design we want to pursue after the study. Once we have determined a design among hundreds of simulations, how can we dive deeper to investigate the details of that particular simulation?
 Before we do that, we need a function to process the model list. You will need pandas package for this function.
 ```python
