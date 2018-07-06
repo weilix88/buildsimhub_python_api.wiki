@@ -176,7 +176,7 @@ df = pd.DataFrame(data_list)
 # drop the seed model
 df = df[df.commit_msg != 'INIT']
 
-for index, row in df.T.iteritems(): 
+for index, row in df.iteritems(): 
     model = bsh.model_results(project_api_key, row['commit_id'])
     print('Downloading the model: ' + key)
     content = model.download_model()
