@@ -3,7 +3,7 @@
 ## Understand BuildSim Cloud model structure
 
 On BuildSim Cloud, the structure is arranged as:
-![structure](https://imgur.com/0ttKPO9.png)
+![structure](https://imgur.com/zfcWrFb.png)
 
 Understand the three levels: Project - Model - Model history / parametric model, is critical to understand the use of this library. Each level can be connected with its unique key:
  
@@ -11,14 +11,14 @@ Understand the three levels: Project - Model - Model history / parametric model,
 Example: ` project_api_key = 'f98aadb3-254f-428d-a321-82a6e4b9424c'`
 2. Model API key: This key is essential to access a model or a parametric study. 
 Example: ` model_api_key = '60952acf-bde2-44fa-9883-a0a78bf9eb56'`
-3. Track token: This key is used to reference a past history of the model or one parametric model.
+3. Track token: This key is used to reference specifc commit to the model. A commit can be revision, update or even parametric measures.
 Example: `track_token = '111-111-111'`
 
 ### Project
-First of all, we need to create a project on BuildSim Cloud through BuildSimHub platform. There are two ways to retrieve the project api key:
+First of all, we need to create a project on BuildSim Cloud through BuildSimHub platform. There are two ways to retrieve the project API key:
 1. In Project page:
 ![copy project_api_key](https://imgur.com/61cyNlE.png)
-2. In project landing page:
+2. In Project Landing page:
 ![get project_api_key](https://imgur.com/hndWwBI.png)
  
  ### Model
