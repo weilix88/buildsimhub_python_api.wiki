@@ -37,6 +37,7 @@ bldg_orientation = bsh_api.measures.BuildingOrientation()
 data = [0, 90, 180, 270]
 bldg_orientation.set_datalist(data)
 ```
+
 2. WallRValue(unit)
 ```python
 # This changes the r value of wall insulation layer
@@ -47,6 +48,7 @@ wall_rvalue = bsh_api.measures.WallRValue('ip')
 data = [20, 30, 40]
 wall_rvalue.set_datalist(data)
 ```
+
 3. RoofRValue(unit)
 ```python
 # This changes the r value of roof insulation layer. 
@@ -58,6 +60,7 @@ roof_rvalue = bsh_api.measures.RoofRValue('si')
 data = [5.0, 6.0, 7.0]
 roof_rvalue.set_datalist(data)
 ```
+
 4. RoofSolarAbsorption()
 ```python
 # This update the solar absorption on the outmost layer of the roof.
@@ -68,206 +71,90 @@ roof_solar_absorption = bsh_api.measures.RoofSolarAbsorption()
 data = [0.2, 0.3 ,0.4]
 roof_solar_absorption.set_datalist(data)
 ```
+
 5. WindowUValue(unit)
 ```python
-# Update window u value - 
+# Update window u value to building or by orientations
 # if using simple method, this will change the u value
 # if using detail method, this will delete the detail method and then use simple method with 0.4 SHGC or the SHGC value specified in SHGC measure
 import BuildSimHubAPI as bsh_api
 
 window_u = bsh_api.measures.WindowUValue('si')
+# If apply the measure to an orientation, e.g. South: 
+# window_u = bsh_api.measures.WindowUValue('si', orientation='S')
+
 # define the list of data.
 data = [3.2, 2.2 ,1.8]
 window_u.set_datalist(data)
 ```
+
 6. WindowSHGC()
 ```python
-# Update window u value - 
+# Update window SHGC value to building, or by orientations
 # if using simple method, this will change the shgc
 # if using detail method, this will delete the detail method and then use simple method with 2.2 u-value or the u value specified in window u value measure
 import BuildSimHubAPI as bsh_api
 
 window_shgc = bsh_api.measures.WindowSHGC()
+# If apply the measure to an orientation, e.g. South: 
+# window_shgc = bsh_api.measures.WindowSHGC(orientation='S')
+
 # define the list of data.
 data = [0.3, 0.4 ,0.5]
 window_shgc.set_datalist(data)
 ```
+
 7. WindowWallRatio()
 ```python
-# This measure proportionally changes the WWR at four orientations to match the overall target WWR.
+# This measure proportionally changes the WWR at one or all orientations to match the overall target WWR.
 # If shrink (target WWR is smaller than actual model WWR) - reduce the size of the windows
 # If expand (target WWR is larger than actual model WWR) - delete all the windows and redraw windows on each surface
 import BuildSimHubAPI as bsh_api
 
 wwr = bsh_api.measures.WindowWallRatio()
+# If apply the measure to an orientation, e.g. South: 
+# wwr = bsh_api.measures.WindowWallRatio(orientation='S')
+
 # define the list of data.
 data = [0.3, 0.4 ,0.5]
 wwr.set_datalist(data)
 ```
-8. WindowWallRatioEast()
-```python
-# This measure proportionally change the WWR at east orientation
-import BuildSimHubAPI as bsh_api
 
-wwr_e = bsh_api.measures.WindowWallRatioEast()
-# define the list of data.
-data = [0.3, 0.4 ,0.5]
-wwr_e.set_datalist(data)
-```
-9. WindowWallRatioNorth()
+8. ShadeFin()
 ```python
-# This measure proportionally change the WWR at north orientation
-import BuildSimHubAPI as bsh_api
-
-wwr_n = bsh_api.measures.WindowWallRatioNorth()
-# define the list of data.
-data = [0.3, 0.4 ,0.5]
-wwr_n.set_datalist(data)
-``` 
-10. WindowWallRatioSouth()
-```python
-# This measure proportionally change the WWR at south orientation
-import BuildSimHubAPI as bsh_api
-
-wwr_s = bsh_api.measures.WindowWallRatioSouth()
-# define the list of data.
-data = [0.3, 0.4 ,0.5]
-wwr_s.set_datalist(data)
-``` 
-11. WindowWallRatioWest()
-```python
-# This measure proportionally change the WWR at west orientation
-import BuildSimHubAPI as bsh_api
-
-wwr_w = bsh_api.measures.WindowWallRatioWest()
-# define the list of data.
-data = [0.3, 0.4 ,0.5]
-wwr_w.set_datalist(data)
-``` 
-12. ShadeFin()
-```python
-# This measure add Fin to left and right side of every window
+# This measure add Fin to left and right side of windows on one or all orientations
 # The data is the depth of Fin
 # If set to 0, it means there is no Fin
 import BuildSimHubAPI as bsh_api
 
 fin = bsh_api.measures.ShadeFin()
+# If apply the measure to an orientation, e.g. South: 
+# fin = bsh_api.measures.ShadeFin(orientation='S')
+
 # define the list of data.
 data = [0.5, 1.0 ,1.5]
 fin.set_datalist(data)
 ```
-13. ShadeFinEast()
-```python
-# This measure add Fin to left and right side of east facing window
-# The data is the depth of Fin
-# If set to 0, it means there is no Fin
-import BuildSimHubAPI as bsh_api
 
-fin_e = bsh_api.measures.ShadeFineEast()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-fin_e.set_datalist(data)
-```
-14. ShadeFinNorth()
+9. ShadeOverhang()
 ```python
-# This measure add Fin to left and right side of north facing window
-# The data is the depth of Fin
-# If set to 0, it means there is no Fin
-import BuildSimHubAPI as bsh_api
-
-fin_n = bsh_api.measures.ShadeFineNorth()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-fin_n.set_datalist(data)
-```
-15. ShadeFinSouth()
-```python
-# This measure add Fin to left and right side of south facing window
-# The data is the depth of Fin
-# If set to 0, it means there is no Fin
-import BuildSimHubAPI as bsh_api
-
-fin_s = bsh_api.measures.ShadeFineSouth()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-fin_s.set_datalist(data)
-```
-16. ShadeFineWest()
-```python
-# This measure add Fin to left and right side of west facing window
-# The data is the depth of Fin
-# If set to 0, it means there is no Fin
-import BuildSimHubAPI as bsh_api
-
-fin_w = bsh_api.measures.ShadeFineWest()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-fin_w.set_datalist(data)
-```
-17. ShadeOverhang()
-```python
-# This measure add overhang to every window
+# This measure add overhang to every window on one or all orientations
 # The data is the depth of overhang
 # If set to 0, it means there is no overhang
 import BuildSimHubAPI as bsh_api
 
 overhang = bsh_api.measures.ShadeOverhang()
+# If apply the measure to an orientation, e.g. South: 
+# overhang = bsh_api.measures.ShadeOverhang(orientation='S')
+
 # define the list of data.
 data = [0.5, 1.0 ,1.5]
 overhang.set_datalist(data)
 ```
-18. ShadeOverhangEast()
-```python
-# This measure add an overhang to every east facing window
-# The data is the depth of overhang
-# If set to 0, it means there is no overhang
-import BuildSimHubAPI as bsh_api
 
-overhang_e = bsh_api.measures.ShadeOverhangEast()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-overhang_e.set_datalist(data)
-```
-19. ShadeOverhangNorth()
+10. LightLPD(unit)
 ```python
-# This measure add overhang to every north facing window
-# The data is the depth of overhang
-# If set to 0, it means there is no overhang
-import BuildSimHubAPI as bsh_api
-
-overhang_n = bsh_api.measures.ShadeOverhangNorth()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-overhang_n.set_datalist(data)
-```
-
-20. ShadeOverhangSouth()
-```python
-# This measure add an overhang to every south facing windows
-# The data is the depth of overhang
-# If set to 0, it means there is no overhang
-import BuildSimHubAPI as bsh_api
-
-overhang_s = bsh_api.measures.ShadeOverhangSouth()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-overhang_s.set_datalist(data)
-```
-21. ShadeOverhangWest()
-```python
-# This measure add overhang to every west facing window
-# The data is the depth of overhang
-# If set to 0, it means there is no overhang
-import BuildSimHubAPI as bsh_api
-
-overhang_w = bsh_api.measures.ShadeOverhangWest()
-# define the list of data.
-data = [0.5, 1.0 ,1.5]
-overhang_w.set_datalist(data)
-```
-22. LightLPD(unit)
-```python
-# change the lighting power density
+# change the building lighting power density (use in caution)
 import BuildSimHubAPI as bsh_api
 
 lpd = bsh_api.measures.LightLPD('ip')
@@ -275,9 +162,10 @@ lpd = bsh_api.measures.LightLPD('ip')
 data = [0.8, 1.2 ,1.5]
 lpd.set_datalist(data)
 ```
-23. LightLPDPercent()
+
+11. LightLPDPercent()
 ```python
-# change % of LPD
+# apply percentage change of LPD
 import BuildSimHubAPI as bsh_api
 
 lpd_percent = bsh_api.measures.LightLPDPercent('ip')
@@ -285,9 +173,9 @@ lpd_percent = bsh_api.measures.LightLPDPercent('ip')
 data = [0.4, 0.8 ,1.2]
 lpd_percent.set_datalist(data)
 ```
-24. EquipmentEPD()
+12. EquipmentEPD()
 ```python
-# change the equipment power density
+# change the equipment power density (use in caution - this will change kitchen appliances)
 import BuildSimHubAPI as bsh_api
 
 epd = bsh_api.measures.EquipmentEPD('ip')
@@ -296,9 +184,9 @@ data = [0.8, 1.2 ,1.5]
 epd.set_datalist(data)
 ```
 
-25. EquipmentEPDPercent()
+13. EquipmentEPDPercent()
 ```python
-# change the equipment power density
+# apply percentage chanegs to equipment power
 import BuildSimHubAPI as bsh_api
 
 epd_percent = bsh_api.measures.EquipmentEPDPercent('ip')
@@ -307,78 +195,94 @@ data = [0.4, 0.8, 1,2]
 epd_percent.set_datalist(data)
 ```
 
-26. OccupancySensor()
+14. OccupancySensor()
 ```python
 # Occupancy sensor has only 1 (yes) and 0 (no) two options. If apply, 10% LPD credit will be apply to all the lights classes.
 import BuildSimHubAPI as bsh_api
 occ_sensor = bsh_api.measures.OccupancySensor()
 ```
 
-27. DaylightingSensor()
+15. DaylightingSensor()
 ```python
 # Daylighting sensor has only 1 (yes) and 0 (no) two options. If applied, the location of the sensor will be placed in the middle of the floor, which has the longest exterior perimeter line.
 import BuildSimHubAPI as bsh_api
 occ_sensor = bsh_api.measures.DaylightingSensor()
 ```
 
-28. CoolingCOP()
+16. CoolingCOP()
 ```python
-# Apply COP changes to all the coils and chillers
+# Apply COP changes to all coils and chillers - Do not use it with cooling coil COP and chiller COP measures!
 import BuildSimHubAPI as bsh_api
 cop = bsh_api.measures.CoolingCOP()
 data = [3.5, 4.5, 5.5]
 cop.set_datalist(data)
 ```
 
-29. CoolingChillerCOP()
+17. CoolingChillerCOP()
 ```python
-# Apply COP changes to all the chillers
+# Apply COP changes to all chillers - Do not use it with cooling COP, as cooling COP measure may override all chiller COPs
 import BuildSimHubAPI as bsh_api
 cop_chiller = bsh_api.measures.CoolingChillerCOP()
 data = [3.5, 4.5, 5.5]
 cop_chiller.set_datalist(data)
 ```
 
-30. CoolingCoilCOP()
+18. CoolingCoilCOP()
 ```python
-# Apply COP changes to all the coils
+# Apply COP changes to all coils- Do not use it with cooling COP, as cooling COP measure may override all coil COPs
 import BuildSimHubAPI as bsh_api
 cop_coils = bsh_api.measures.CoolingCoilCOP()
 data = [3.5, 4.5, 5.5]
 cop_coils.set_datalist(data)
 ```
 
-31. HeatingDXEfficiency()
+19. HeatingDXEfficiency()
 ```python
-# Apply COP changes to all heating DX coils
+# Apply COP changes to all heating DX coils 
 import BuildSimHubAPI as bsh_api
 cop_coils = bsh_api.measures.HeatingDXEfficiency()
 data = [2.8, 3.4, 4.2]
 cop_coils.set_datalist(data)
 ```
-32. HeatingEfficiency()
+
+20. HeatingEfficiency()
 ```python
 # Apply thermal efficiencies to burners, furnaces, and boilers
-import SimHubAPI as bsh_api
+import BuildSimHubAPI as bsh_api
 furnace_eff = bsh_api.measures.HeatingEfficiency()
 data = [0.8, 0.85, 0.9]
 furnace_eff.set_datalist(data)
 ```
-33. WaterHeaterEfficiency()
+
+21. WaterHeaterEfficiency()
 ```python
-# change the thermal efficiency of water heaters
-import SimHubAPI as bsh_api
+# change the thermal efficiency of water heaters (exclude heat pump water heaters)
+import BuildSimHubAPI as bsh_api
 water_heater_eff = bsh_api.measures.WaterHeaterEfficiency()
 data = [0.8, 0.85, 0.9]
 water_heater_eff.set_datalist(data)
 ```
-34. WaterUseReduction()
+
+22. WaterUseReduction()
 ```python
-# apply changes to the water use 
-import SimHubAPI as bsh_api
+# apply percentage changes to the water use 
+import BuildSimHubAPI as bsh_api
 water_use = bsh_api.measures.WaterUseReduction()
 data = [0.6, 0.8, 1.2]
 water_use.set_datalist(data)
+```
+
+23. Infiltration()
+```python
+# apply infiltration percent changes to infiltration / or default values
+import BuildSimHubAPI as ash_api
+infiltration = bsh_api.measures.Infiltration()
+# If apply measure without specify datalist, the measure will apply default values
+# The default include loosely insulated (0.01024128 m3/s-m2), average insulated (0.001024128 m3/s-m2) and well insulated (0.0001024128 m3/s-m2).
+# else:
+data = [0.4, 0.8, 1.2]
+infiltration.set_datalist(data)
+# this will change the infiltration to 40%, 80% or 120% of current infiltration.
 ```
 
 <a name="startparametricrun"></a>
