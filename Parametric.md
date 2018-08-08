@@ -29,7 +29,10 @@ Now, let's dig deeper to see how we can do a proper parametric study.
 
 1. BuildingOrientation(): 
 ```python
-# This measure changes the orientation of the building.
+# This measure changes the orientation of the building 
+# (Apply to Class: Building, Field: North Axis)
+# The value unit should be deg.
+
 import BuildSimHubAPI as bsh_api
 
 bldg_orientation = bsh_api.measures.BuildingOrientation()
@@ -40,7 +43,10 @@ bldg_orientation.set_datalist(data)
 
 2. WallRValue(unit)
 ```python
-# This changes the r value of wall insulation layer
+# This changes the R-value of the wall insulation layer
+# Since this measure only changes the insulation layer, so the overall R-value
+# of the construction could be slightly higher.
+
 import BuildSimHubAPI as bsh_api
 
 wall_rvalue = bsh_api.measures.WallRValue('ip')
@@ -51,8 +57,11 @@ wall_rvalue.set_datalist(data)
 
 3. RoofRValue(unit)
 ```python
-# This changes the r value of roof insulation layer. 
-# For attic roof, the floor and ceiling insulation will be changed.
+# This changes the R-value of the roof insulation layer. 
+# For the attic roof, the floor and ceiling insulation will be changed.
+# Since this measure only changes the insulation layer, so the overall R-value
+# of the construction could be slightly higher.
+
 import BuildSimHubAPI as bsh_api
 
 roof_rvalue = bsh_api.measures.RoofRValue('si')
@@ -63,7 +72,7 @@ roof_rvalue.set_datalist(data)
 
 4. RoofSolarAbsorption()
 ```python
-# This update the solar absorption on the outmost layer of the roof.
+# This update the solar absorption on the outmost material layer of the roof construction.
 import BuildSimHubAPI as bsh_api
 
 roof_solar_absorption = bsh_api.measures.RoofSolarAbsorption()
@@ -75,8 +84,8 @@ roof_solar_absorption.set_datalist(data)
 5. WindowUValue(unit)
 ```python
 # Update window u value to building or by orientations
-# if using simple method, this will change the u value
-# if using detail method, this will delete the detail method and then use simple method with 0.4 SHGC or the SHGC value specified in SHGC measure
+# if using the simple window method, this will change the U-value
+# if using the detailed method (layer-by-layer), this will delete the window construction and then generate WindowMaterial:SimpleGlazingSystem with 0.4 SHGC or the SHGC value specified in SHGC measure
 import BuildSimHubAPI as bsh_api
 
 window_u = bsh_api.measures.WindowUValue('si')
@@ -90,9 +99,10 @@ window_u.set_datalist(data)
 
 6. WindowSHGC()
 ```python
-# Update window SHGC value to building, or by orientations
-# if using simple method, this will change the shgc
-# if using detail method, this will delete the detail method and then use simple method with 2.2 u-value or the u value specified in window u value measure
+# Update window SHGC value to the building, or by orientations
+# if using the simple window method, this will change the SHGC
+# if using the detailed method (layer-by-layer), this will delete the window construction and then generate WindowMaterial:SimpleGlazingSystem with 2.2 W/m2-K Window U-value or the U-Value measure specified in window u value measure
+
 import BuildSimHubAPI as bsh_api
 
 window_shgc = bsh_api.measures.WindowSHGC()
