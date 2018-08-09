@@ -117,8 +117,12 @@ window_shgc.set_datalist(data)
 7. WindowWallRatio()
 ```python
 # This measure proportionally changes the WWR at one or all orientations to match the overall target WWR.
-# If shrink (target WWR is smaller than actual model WWR) - reduce the size of the windows
-# If expand (target WWR is larger than actual model WWR) - delete all the windows and redraw windows on each surface
+# If shrink (target WWR is smaller than actual model WWR) - reduce the size of the windows to the target value
+# If expand (target WWR is larger than actual model WWR) - delete all the windows and redraw windows on each surface 
+# that matches the target value
+
+# The target value should be specified as an absolute value instead of the percentage.
+
 import BuildSimHubAPI as bsh_api
 
 wwr = bsh_api.measures.WindowWallRatio()
@@ -132,9 +136,10 @@ wwr.set_datalist(data)
 
 8. ShadeFin()
 ```python
-# This measure add Fin to left and right side of windows on one or all orientations
-# The data is the depth of Fin
+# This measure add Fin to the left and right side of windows on one or all orientations
+# The value should be the depth of Fins
 # If set to 0, it means there is no Fin
+
 import BuildSimHubAPI as bsh_api
 
 fin = bsh_api.measures.ShadeFin()
@@ -148,9 +153,10 @@ fin.set_datalist(data)
 
 9. ShadeOverhang()
 ```python
-# This measure add overhang to every window on one or all orientations
-# The data is the depth of overhang
-# If set to 0, it means there is no overhang
+# This measure adds the overhang to every window on one or all orientations
+# The data is the depth of overhangs
+# If set to 0, it means there are no overhangs
+
 import BuildSimHubAPI as bsh_api
 
 overhang = bsh_api.measures.ShadeOverhang()
@@ -164,7 +170,9 @@ overhang.set_datalist(data)
 
 10. LightLPD(unit)
 ```python
-# change the building lighting power density (use in caution)
+# change the building lighting power density
+# This will set every zone to a single LPD value
+
 import BuildSimHubAPI as bsh_api
 
 lpd = bsh_api.measures.LightLPD('ip')
@@ -175,7 +183,10 @@ lpd.set_datalist(data)
 
 11. LightLPDPercent()
 ```python
-# apply percentage change of LPD
+# apply percentage change of LPD - 
+# the value should be absolute value instead of the percentage
+# e.g. 0.4 for 40%
+
 import BuildSimHubAPI as bsh_api
 
 lpd_percent = bsh_api.measures.LightLPDPercent('ip')
@@ -186,6 +197,8 @@ lpd_percent.set_datalist(data)
 12. EquipmentEPD()
 ```python
 # change the equipment power density (use in caution - this will change kitchen appliances)
+# Use this measure in caution. This will set every zone to a single LPD value
+
 import BuildSimHubAPI as bsh_api
 
 epd = bsh_api.measures.EquipmentEPD('ip')
@@ -196,7 +209,9 @@ epd.set_datalist(data)
 
 13. EquipmentEPDPercent()
 ```python
-# apply percentage chanegs to equipment power
+# apply percentage changes to equipment power
+# the value should be absolute value instead of the percentage
+# e.g. 0.4 for 40%
 import BuildSimHubAPI as bsh_api
 
 epd_percent = bsh_api.measures.EquipmentEPDPercent('ip')
@@ -207,7 +222,8 @@ epd_percent.set_datalist(data)
 
 14. OccupancySensor()
 ```python
-# Occupancy sensor has only 1 (yes) and 0 (no) two options. If apply, 10% LPD credit will be apply to all the lights classes.
+# Occupancy sensor has only 1 (yes) and 0 (no) two options. If applied, 10% LPD credit will be added to all the lights classes.
+
 import BuildSimHubAPI as bsh_api
 occ_sensor = bsh_api.measures.OccupancySensor()
 ```
@@ -276,6 +292,9 @@ water_heater_eff.set_datalist(data)
 22. WaterUseReduction()
 ```python
 # apply percentage changes to the water use 
+# the value should be absolute value instead of the percentage
+# e.g. 0.4 for 40%
+
 import BuildSimHubAPI as bsh_api
 water_use = bsh_api.measures.WaterUseReduction()
 data = [0.6, 0.8, 1.2]
@@ -285,6 +304,9 @@ water_use.set_datalist(data)
 23. Infiltration()
 ```python
 # apply infiltration percent changes to infiltration / or default values
+# the value should be absolute value instead of the percentage
+# e.g. 0.4 for 40%
+
 import BuildSimHubAPI as ash_api
 infiltration = bsh_api.measures.Infiltration()
 # If apply measure without specify datalist, the measure will apply default values
