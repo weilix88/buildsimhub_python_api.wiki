@@ -13,4 +13,4 @@ There are three main components in the BuildSim Cloud:
 
 Mixing and matching different functions under each component allows creating unique energy modeling workflow. With the energy modeling, the building design can be bullet-proof. 
 
-See [Getting Started with BuildSim Cloud](Getting-Started) to kick-off your first BuildSim Cloud project!
+See [Getting Started with BuildSim Cloud](Getting_Started) to kick-off your first BuildSim Cloud project!
