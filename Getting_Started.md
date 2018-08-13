@@ -5,12 +5,11 @@
 Before using the API, you need to get a BuildSim Cloud account. You can register the account in the [registration page](https://my.buildsim.io/register.html). The registration is free for any level of users.
 
 ### Onboard process
+![Onboard](https://imgur.com/eoiUl1K.png)
 Once you completed your registration, you will see a default demo project created in your account. 
-![](https://imgur.com/a/zieSWg1.png)
 You can freely upload your models, view models geometry and do model comparisons - any types of model management and measure implementations can be performed under this project. However, since you have almost no simulation hours, you cannot do cloud simulation and the result analysis - including the most popular dashboard function.
 
 To claim free credits, you need to complete the onboarding process, which consists of three steps.
-![Onboard](https://imgur.com/a/mmt3OcN.png)
 
 1. View the baseline model geometry: In the demo project, there is a baseline model to help you start. You can easily find the model, can click the "View Geometry" button at the top of the project page. Complete this action will give you 30 min simulation credit.
 2. Run simulation on the baseline model: Next, with the 15 minutes simulation credit, you can run a simulation with the baseline model and get another 30 min credit.
