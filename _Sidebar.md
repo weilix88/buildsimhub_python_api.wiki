@@ -1,6 +1,7 @@
 
 * [Home](Home)
 * [Getting started](Getting_Started)
+* [Model Management - EplusGIT](model_management)
 * [Simulation](Simulation)
   * [pre-requisite](Simulation#prerequisite)
   * [run](Simulation#run)
