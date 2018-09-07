@@ -123,7 +123,7 @@ source_model = bsh.model_results(project_api_key, source_commit_id)
 bsh.compare_models(source_model, target_model)
 ```
 This operation will instantly open the BuildSimHub compare page with your favorite browser.
-![Picture](https://imgur.com/a/K5OfSQz.png)
+![Picture](https://imgur.com/eKxQw4F.png)
 
 ## Merge two models
 Similarly, merge models also requires a source model which contains the new building system or component, and target model, which is the model we want to merge to.
