@@ -19,3 +19,4 @@
 * [Parametric results](Parametric_Results)
 * [BuildSim Plot](buildsim_plot)
 * [Examples](examples)
+* [Machine Learning Tutorial](machinelearning_tutorial)
