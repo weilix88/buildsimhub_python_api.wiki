@@ -6,7 +6,7 @@ Before the tutorial, make sure you have the latest BuildSimHub python API downlo
 `pip install BuildSimHubAPI`
 We also recommend to have `pandas` package installed as some of the JSON requests can be easily converted into pandas dataframe, which are much nicer to view and easier to access.
 
-Ok, let's begin!
+Ok, without further due, **let's begin**!
 
 ## DesignBuilder
 DesignBuilder (DB) is a whole building energy modeling software that is capable of performing energy, lighting and CFD simulations with one geometry. 
