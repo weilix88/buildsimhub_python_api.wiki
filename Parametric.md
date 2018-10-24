@@ -317,6 +317,72 @@ infiltration.set_datalist(data)
 # this will change the infiltration to 40%, 80% or 120% of current infiltration.
 ```
 
+24. DemandControl()
+```python
+# This measure will attempt to add a demand control to an existing HVAC system in the IDF file
+# If the seed model has mechanical ventilation object,
+# this measure will turn on / off the mechanical ventilation object
+
+
+# If the seed model has no mechanical ventilation object but the decision value is 1 (On)
+# This measure will insert mechanical ventilation object - 
+# based on original zone OA design and OA distribution effectiveness
+
+# If OA design is missing - insert typical office space OA using sum method (ASHRAE 62.1)
+# If OA distribution effectiveness is missing - insert 1.0 (Cooling) 0.8 (Heating) method (ASHRAE 90.1)
+
+import BuildSimHubAPI as bsh_api
+demand_control = bsh_api.measures.DemandControl()
+# Since this is an on/off boolean style measure, user does not required to supply design inputs
+```
+
+25. HeatRecovery()
+```python
+# This measure will attempt to add a heat recovery to an existing HVAC system in the IDF file
+# If the seed model has heat exchange object in OA system,
+# this measure will turn on / off the mechanical ventilation object
+
+# If the seed model has no heat exchange object but the decision value is 1 (On)
+# This measure will insert heat exchange object - 
+# With: 0.7 at 100% sensible heating and 0.75 at 100% sensible cooling
+
+import BuildSimHubAPI as bsh_api
+heat_recovery = bsh_api.measures.HeatRecovery()
+# Since this is an on/off boolean style measure, user does not required to supply design inputs
+
+```
+
+26. HVACTemplate()
+```python
+# This measure will change the HVAC system in the idf file
+# This measure only supports EnergyPlus version 8.7 and above
+#        The HVAC system types are:
+#        0. sys1: PTAC
+#        1. sys2: PTHP
+#        2. sys3: PSZ-AC
+#        3. sys4: PSZ-HP
+#        4. sys5: Packaged VAV with Reheat
+#        5. sys6: Packaged VAV with PFP Boxes
+#        6. sys7: VAV with Reheat
+#        7. sys8: VAV with PFP Boxes
+#        8. sys9: Warm air furnace, gas fired
+#        9. sys10: Warm air furnace, electric
+#        10. doasvrf: DOAS with variable refrigerant flow
+#        11. doasfancoil: DOAS with Fan coils
+#        12. doaswshp: DOAS with water source heat pump (ground as condenser)
+#        13. DOAS with active cool beam + convective baseboard
+import BuildSimHubAPI as bsh_api
+
+hvac_template = bsh_api.measures.HVACTemplate()
+data = [1,3,5,7,10]
+hvac_template.set_datalist(data)
+```
+
+## Customized EEMs
+It is allowed to customize your own EEMs with BuildSim Cloud. There are two types of customizable EEMs a user can define.
+1. Continuous variable EEMs: This EEMs supports continuous variables in the parametric study. For instance, varying the lighting power density from 6.0 to 12.0 W/m2
+2. Discrete variable EEMs: This EEMs supports discrete variables in the parametric study. For instance, a user has three types of chillers and wants the parametric study test out these three chillers
+
 <a name="startparametricrun"></a>
 ## Start Parametric Run
 
