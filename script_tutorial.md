@@ -2,6 +2,12 @@
 
 BuildSim Cloud is one of the quickest methods to unlock the potential of the energy modelings with public or commercial design software. In this example, we will start with an energy model from DesignBuilder and then move to BuildSim for parametric analysis.
 
+Before the tutorial, make sure you have the latest BuildSimHub python API downloaded.
+`pip install BuildSimHubAPI`
+We also recommend to have `pandas` package installed as some of the JSON requests can be easily converted into pandas dataframe, which are much nicer to view and easier to access.
+
+Ok, let's begin!
+
 ## DesignBuilder
 DesignBuilder (DB) is a whole building energy modeling software that is capable of performing energy, lighting and CFD simulations with one geometry. 
 With its powerful geometry and HVAC editors, creating a full mass model takes less than 10 minutes and here is what I built with DB:
