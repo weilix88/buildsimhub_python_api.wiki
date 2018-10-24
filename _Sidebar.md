@@ -20,3 +20,4 @@
 * [BuildSim Plot](buildsim_plot)
 * [Examples](examples)
 * [Machine Learning Tutorial](machinelearning_tutorial)
+* [Quick Tutorial](script_tutorial)
