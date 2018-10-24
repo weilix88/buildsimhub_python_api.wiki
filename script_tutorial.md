@@ -538,7 +538,7 @@ Completed! You can retrieve results using the key: 186832e0-760c-4d90-872c-9b8f3
 '''
 ```
 Just two lines of additional code, your first parametric study is on its way!
-Click ![here](https://github.com/weilix88/buildsimhub_python_api/blob/master/workflowexample/guideline_param_code.py) to see the full script of this example.
+Click [here](https://github.com/weilix88/buildsimhub_python_api/blob/master/workflowexample/guideline_param_code.py) to see the full script of this example.
 
 ## View Results
 Programmatically, you can pull the results down easily - for example, the EUIs
