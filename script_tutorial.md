@@ -69,8 +69,10 @@ After a successful simulation, let's take a look at the model.
 model = bsh.model_results(project_api_key, model_api_key)
 model.bldg_geo()
 ```
-This immediately opens the 3D viewer in a broswer.
+This immediately opens the 3D viewer in a broswer. We can view the geometry of the model:
 ![geometry](https://imgur.com/oRyUe2J.png)
+and we can also view the HVAC systems that connects to the geometry:
+![hvac](https://imgur.com/IvZXk9y.png)
 
 ### Building data
 There are a number of building level data that we can extract from the model using python API library
