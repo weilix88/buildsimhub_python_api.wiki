@@ -17,6 +17,7 @@
   * [Start Parametric Run](Parametric#startparametricrun)
   * [Monte Carlo](Parametric#montecarlo)
 * [Parametric results](Parametric_Results)
+* [Geometry Viewer API](geo_viewer_api)
 * [BuildSim Plot](buildsim_plot)
 * [Examples](examples)
 * [Machine Learning Tutorial](machinelearning_tutorial)
