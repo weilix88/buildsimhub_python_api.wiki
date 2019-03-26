@@ -11,7 +11,7 @@
     - [HTML Table](#htmltable)
     - [Other Functions](#otherfunctions)
 
-After a successful simulation, we then are facing too many different simulation results files: `.err`, `.eso`, `.html` and `.rdd`, etc.
+After a successful simulation, we then are facing too many different simulation result files: `.err`, `.eso`, `.html` and `.rdd`, etc.
 
 ![simulation results](https://imgur.com/u1wYzGS.png)
 
@@ -538,8 +538,8 @@ Any HTML Tables can be extracted from the BuildSim Cloud through API function.
 #### html_table(report, table, report_for='EntireFacility')
 The function takes in three parameters
 
- 1. **report**: The report name - e.g.: *Annual Building Utility Performance Summary*
- 2. **table**: The table name -e.g.: *Site and Source Energy*
+ 1. **report**: The report name - e.g., *Annual Building Utility Performance Summary*
+ 2. **table**: The table name -e.g., *Site and Source Energy*
  3. **report_for**: This is an optional parameter. Most of the report is for the *Entire Facility*.
 
 ```python
@@ -671,7 +671,7 @@ print(data)
 ```
 
 #### get_class(class_label, class_name=None)
-This method allows user to retrieve the data under a class in EnergyPlus file. Specify the class_label to identify the class in the model. If the class name is specified, then correspondent class will be retrieved. This function does not require a successful simulation is completed.
+This method allows the user to retrieve the data under a class in EnergyPlus file. Specify the class_label to identify the class in the model. If the class name is specified, then correspondent class will be retrieved. This function does not require a successful simulation is completed.
 ```python
 model = bsh.model_results(project_api_key, model_api_key)
 data = model.get_class('Lights','Core_bottom_Lights')
