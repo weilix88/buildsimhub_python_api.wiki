@@ -196,13 +196,11 @@ model = bsh.model_results(project_api_key, model_api_key)
 # lsit all the zones we want to update
 zone_list = ['Floor1:South', 'Floor1:North', 'Floor1:West', 'Floor1:East']  
 # sets the lights template for the zones
-light = dict()  
-light['class_label'] = "Lights"  
-light['Design Level Calculation Method'] = "Watts/Area"  
-light['Watts per Zone Floor Area'] = "6.5"  
-light['Return Air Fraction'] = "0.2"  
-light['Fraction Radiant'] = "0.4"
-light['Fraction Visible'] = "0.4"
+import BuildSimHubAPI.healpers as hp
+light = hp.EnergyPlusObject("Lights")
+light.add_field_template('Design Level Calculation Method','Watts/Area']
+light.add_field_template('Watts per Zone Floor Area','6.5']
+
 # apply design 
 updated_model_api = model.add_modify_zone(zone_list, [light])  
 # get updated model
